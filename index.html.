@@ -1,0 +1,429 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Eatezaz A. Mohammedani — AI-Driven Architecture and Urban Intelligence, research, innovation and sustainable urban futures.">
+<title>Eatezaz A. Mohammedani | Urban Intelligence</title>
+
+<style>
+:root {
+  --cream: #FAF6EF;
+  --navy: #1B4965;
+  --terracotta: #C1572B;
+  --muted: #667783;
+  --white: #FFFFFF;
+  --line: #E8E0D5;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--cream);
+  color: var(--navy);
+  font-family: Arial, sans-serif;
+  line-height: 1.7;
+}
+a { color: inherit; text-decoration: none; }
+.container { width: min(1120px, 90%); margin: auto; }
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(250,246,239,.96);
+  border-bottom: 1px solid var(--line);
+}
+.nav {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.logo { font-size: 16px; font-weight: 800; letter-spacing: 1px; }
+nav { display: flex; gap: 22px; align-items: center; }
+nav a { font-size: 13px; font-weight: 600; }
+nav a:hover { color: var(--terracotta); }
+.lang {
+  border: 1px solid var(--navy);
+  background: transparent;
+  color: var(--navy);
+  padding: 7px 13px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+.menu { display: none; }
+
+.hero {
+  min-height: 590px;
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  align-items: center;
+  gap: 45px;
+  padding-top: 65px;
+  padding-bottom: 65px;
+}
+.eyebrow {
+  color: var(--terracotta);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(42px, 5.5vw, 72px);
+  line-height: 1.12;
+  margin: 22px 0;
+  font-weight: 500;
+}
+h1 span { color: var(--terracotta); }
+.subtitle { font-size: 19px; font-weight: 600; margin-bottom: 18px; }
+.intro { color: var(--muted); max-width: 550px; font-size: 15px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.btn {
+  display: inline-block;
+  padding: 12px 21px;
+  border: 1px solid var(--navy);
+  font-size: 13px;
+  font-weight: 700;
+  transition: .2s;
+}
+.btn.primary { background: var(--navy); color: white; }
+.btn:hover { background: var(--terracotta); color: white; border-color: var(--terracotta); }
+
+.hero-art {
+  min-height: 390px;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(145deg,rgba(27,73,101,.94),rgba(27,73,101,.55)),
+    repeating-linear-gradient(45deg,transparent 0 25px,rgba(255,255,255,.12) 26px 27px),
+    #1B4965;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-art::before, .hero-art::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(255,255,255,.4);
+  transform: rotate(35deg);
+}
+.hero-art::before { width: 270px; height: 370px; }
+.hero-art::after { width: 180px; height: 280px; }
+.art-label {
+  position: relative;
+  z-index: 1;
+  color: white;
+  text-align: center;
+  font-family: Georgia, serif;
+  font-size: 29px;
+  line-height: 1.4;
+}
+
+section { padding: 85px 0; border-top: 1px solid var(--line); }
+.section-head { margin-bottom: 38px; }
+.section-head h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(30px,4vw,43px);
+  font-weight: 500;
+  margin-top: 9px;
+}
+.section-head p { color: var(--muted); max-width: 650px; margin-top: 12px; }
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+}
+.about-text { color: var(--muted); font-size: 15px; }
+.about-text p { margin-bottom: 17px; }
+.focus-list { display: grid; gap: 12px; }
+.focus {
+  padding: 17px 20px;
+  background: white;
+  border-left: 3px solid var(--terracotta);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+.card {
+  padding: 27px;
+  background: white;
+  border: 1px solid var(--line);
+  min-height: 220px;
+  transition: .2s;
+}
+.card:hover { transform: translateY(-4px); border-color: var(--terracotta); }
+.card-number { color: var(--terracotta); font-size: 12px; letter-spacing: 2px; }
+.card h3 { font-family: Georgia,serif; font-size: 22px; margin: 18px 0 10px; }
+.card p { color: var(--muted); font-size: 14px; }
+
+.vision {
+  background: var(--navy);
+  color: white;
+  padding: 65px;
+}
+.vision h2 { font-family: Georgia,serif; font-size: 38px; font-weight: 400; }
+.vision p { color: #D9E3E9; max-width: 750px; margin-top: 18px; }
+
+.contact-grid {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+.contact-email { font-size: 20px; color: var(--terracotta); font-weight: 700; }
+
+footer {
+  background: var(--navy);
+  color: white;
+  padding: 28px 0;
+  font-size: 12px;
+}
+.footer-row { display:flex; justify-content:space-between; gap:15px; flex-wrap:wrap; }
+
+body[dir="rtl"] { font-family: Tahoma, Arial, sans-serif; }
+body[dir="rtl"] .focus { border-left: 0; border-right: 3px solid var(--terracotta); }
+body[dir="rtl"] .eyebrow { letter-spacing: 0; }
+body[dir="rtl"] .logo { letter-spacing: 0; }
+
+@media(max-width:850px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-art { min-height: 280px; }
+  .cards { grid-template-columns: 1fr 1fr; }
+  .about-grid { grid-template-columns: 1fr; gap: 30px; }
+  nav { display: none; }
+  .menu { display: block; }
+}
+@media(max-width:540px) {
+  .cards { grid-template-columns: 1fr; }
+  .vision { padding: 32px 24px; }
+  .hero { padding-top: 45px; }
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="container nav">
+    <a href="#" class="logo">EATEZAZ A. MOHAMMEDANI</a>
+    <nav>
+      <a href="#about" data-en="About" data-ar="من أنا">About</a>
+      <a href="#research" data-en="Research" data-ar="الأبحاث">Research</a>
+      <a href="#lab" data-en="Urban Intelligence" data-ar="الذكاء الحضري">Urban Intelligence</a>
+      <a href="#projects" data-en="Projects" data-ar="المشاريع">Projects</a>
+      <a href="#contact" data-en="Contact" data-ar="تواصل">Contact</a>
+    </nav>
+    <button class="lang" onclick="toggleLanguage()">العربية</button>
+  </div>
+</header>
+
+<main>
+<div class="container">
+  <section class="hero" style="border:0">
+    <div>
+      <div class="eyebrow" data-en="Architecture · Research · Innovation"
+        data-ar="العمارة · البحث العلمي · الابتكار">
+        Architecture · Research · Innovation
+      </div>
+      <h1>
+        <span data-en="Rethinking" data-ar="إعادة التفكير في">Rethinking</span><br>
+        <span data-en="Architecture." data-ar="العمارة.">Architecture.</span><br>
+        <span data-en="Reimagining Cities." data-ar="واستشراف المدن.">Reimagining Cities.</span>
+      </h1>
+      <div class="subtitle">AI-Driven Architecture & Urban Intelligence</div>
+      <p class="intro"
+        data-en="Exploring the intersection of architecture, urban planning, artificial intelligence and sustainable futures through research, innovation and practical applications."
+        data-ar="استكشاف التقاطع بين العمارة والتخطيط الحضري والذكاء الاصطناعي والمستقبل المستدام من خلال البحث والابتكار والتطبيقات العملية.">
+        Exploring the intersection of architecture, urban planning, artificial intelligence and sustainable futures through research, innovation and practical applications.
+      </p>
+      <div class="actions">
+        <a href="#research" class="btn primary" data-en="Explore My Work" data-ar="استكشف أعمالي">Explore My Work</a>
+        <a href="#about" class="btn" data-en="Discover My Profile" data-ar="تعرف على مسيرتي">Discover My Profile</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="art-label">URBAN<br>INTELLIGENCE<br>2050</div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="section-head">
+      <div class="eyebrow" data-en="The Person Behind The Work" data-ar="عن صاحبة الرؤية">The Person Behind The Work</div>
+      <h2 data-en="About Me" data-ar="من أنا">About Me</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p data-en="I am Eatezaz A. Mohammedani, an academic and researcher in architecture and urban planning, exploring how artificial intelligence can contribute to more inclusive, sustainable and resilient built environments."
+          data-ar="أنا د. اعتزاز عبدالرحمن محمداني، أكاديمية وباحثة في العمارة والتخطيط الحضري، أستكشف كيف يمكن للذكاء الاصطناعي أن يسهم في بناء بيئات عمرانية أكثر شمولاً واستدامة ومرونة.">
+          I am Eatezaz A. Mohammedani, an academic and researcher in architecture and urban planning, exploring how artificial intelligence can contribute to more inclusive, sustainable and resilient built environments.
+        </p>
+        <p data-en="My work connects architectural knowledge, urban intelligence, computational methods and human-centered approaches to research and innovation."
+          data-ar="يربط عملي بين المعرفة المعمارية والذكاء الحضري والأساليب الحاسوبية والمقاربات الإنسانية في البحث والابتكار.">
+          My work connects architectural knowledge, urban intelligence, computational methods and human-centered approaches to research and innovation.
+        </p>
+      </div>
+      <div class="focus-list">
+        <div class="focus" data-en="AI in Architecture & Urban Planning" data-ar="الذكاء الاصطناعي في العمارة والتخطيط الحضري">AI in Architecture & Urban Planning</div>
+        <div class="focus" data-en="Sustainable Urban Development" data-ar="التنمية الحضرية المستدامة">Sustainable Urban Development</div>
+        <div class="focus" data-en="Urban Recovery & Resilience" data-ar="التعافي الحضري والمرونة">Urban Recovery & Resilience</div>
+        <div class="focus" data-en="Computational Design & Data Intelligence" data-ar="التصميم الحاسوبي وذكاء البيانات">Computational Design & Data Intelligence</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="research">
+    <div class="section-head">
+      <div class="eyebrow" data-en="Knowledge & Inquiry" data-ar="المعرفة والاستكشاف">Knowledge & Inquiry</div>
+      <h2 data-en="Research & Publications" data-ar="الأبحاث والمنشورات">Research & Publications</h2>
+      <p data-en="Research themes connecting urban challenges with emerging technologies and human-centered knowledge."
+        data-ar="محاور بحثية تربط التحديات الحضرية بالتقنيات الناشئة والمعرفة المتمحورة حول الإنسان.">
+        Research themes connecting urban challenges with emerging technologies and human-centered knowledge.
+      </p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="card-number">01 / RESEARCH</div>
+        <h3>S.C.A.L.E</h3>
+        <p data-en="A multidimensional approach to evaluating neighborhood quality and urban environments."
+          data-ar="منهج متعدد الأبعاد لتقييم جودة الأحياء والبيئات الحضرية.">
+          A multidimensional approach to evaluating neighborhood quality and urban environments.
+        </p>
+      </article>
+      <article class="card">
+        <div class="card-number">02 / RESEARCH</div>
+        <h3>Human-Centered Urban Intelligence</h3>
+        <p data-en="Explainable AI and digital twins for better urban investment decisions."
+          data-ar="الذكاء الاصطناعي القابل للتفسير والتوائم الرقمية لتحسين قرارات الاستثمار الحضري.">
+          Explainable AI and digital twins for better urban investment decisions.
+        </p>
+      </article>
+      <article class="card">
+        <div class="card-number">03 / RESEARCH</div>
+        <h3>Urban Recovery</h3>
+        <p data-en="Frameworks for sustainable and human-centered post-conflict urban recovery."
+          data-ar="أطر التعافي الحضري المستدام والمتمحور حول الإنسان بعد النزاعات.">
+          Frameworks for sustainable and human-centered post-conflict urban recovery.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section id="lab">
+    <div class="section-head">
+      <div class="eyebrow" data-en="Research Into Action" data-ar="من البحث إلى التطبيق">Research Into Action</div>
+      <h2 data-en="Urban Intelligence Lab" data-ar="مختبر الذكاء الحضري">Urban Intelligence Lab</h2>
+      <p data-en="An evolving research space for connecting artificial intelligence, spatial intelligence and the future of cities."
+        data-ar="مساحة بحثية متطورة لربط الذكاء الاصطناعي والذكاء المكاني ومستقبل المدن.">
+        An evolving research space for connecting artificial intelligence, spatial intelligence and the future of cities.
+      </p>
+    </div>
+    <div class="vision">
+      <div class="eyebrow" style="color:#E8A17D">URBAN FUTURES 2050</div>
+      <h2 data-en="Rethinking Cities.<br>Rebuilding Futures."
+          data-ar="إعادة التفكير في المدن.<br>إعادة بناء المستقبل.">
+        Rethinking Cities.<br>Rebuilding Futures.
+      </h2>
+      <p data-en="Exploring new ways to understand, plan, regenerate and rebuild cities through integrated urban intelligence."
+        data-ar="استكشاف طرق جديدة لفهم المدن وتخطيطها وتجديدها وإعادة بنائها من خلال الذكاء الحضري المتكامل.">
+        Exploring new ways to understand, plan, regenerate and rebuild cities through integrated urban intelligence.
+      </p>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="section-head">
+      <div class="eyebrow" data-en="Ideas Into Applications" data-ar="من الأفكار إلى التطبيقات">Ideas Into Applications</div>
+      <h2 data-en="Digital Projects & Initiatives" data-ar="المشاريع والمبادرات الرقمية">Digital Projects & Initiatives</h2>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="card-number">01 / AI APPLICATION</div>
+        <h3>BINAA AI</h3>
+        <p data-en="AI-enabled urban compliance and intelligent building permit review."
+          data-ar="حل ذكي مدعوم بالذكاء الاصطناعي لمراجعة الامتثال العمراني ورخص البناء.">
+          AI-enabled urban compliance and intelligent building permit review.
+        </p>
+      </article>
+      <article class="card">
+        <div class="card-number">02 / EDUCATION</div>
+        <h3 data-en="Graduation Compass" data-ar="بوصلة التخرج">Graduation Compass</h3>
+        <p data-en="An AI-supported academic guidance and graduation project development ecosystem."
+          data-ar="منظومة توجيه أكاديمي وتطوير مشاريع التخرج مدعومة بالذكاء الاصطناعي.">
+          An AI-supported academic guidance and graduation project development ecosystem.
+        </p>
+      </article>
+      <article class="card">
+        <div class="card-number">03 / URBAN INITIATIVE</div>
+        <h3>Sudan Urban Lens</h3>
+        <p data-en="Exploring evidence-based pathways towards sustainable urban futures in Sudan."
+          data-ar="استكشاف مسارات قائمة على الأدلة نحو مستقبل عمراني مستدام في السودان.">
+          Exploring evidence-based pathways towards sustainable urban futures in Sudan.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section id="knowledge">
+    <div class="section-head">
+      <div class="eyebrow" data-en="Open Knowledge" data-ar="المعرفة المفتوحة">Open Knowledge</div>
+      <h2 data-en="Knowledge Hub" data-ar="مركز المعرفة">Knowledge Hub</h2>
+      <p data-en="A growing collection of articles, educational resources, research insights and professional knowledge."
+        data-ar="مجموعة متنامية من المقالات والموارد التعليمية والرؤى البحثية والمعرفة المهنية.">
+        A growing collection of articles, educational resources, research insights and professional knowledge.
+      </p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-head">
+      <div class="eyebrow" data-en="Let's Connect" data-ar="لنتواصل">Let's Connect</div>
+      <h2 data-en="Ideas Grow Through Collaboration." data-ar="الأفكار تنمو بالتعاون.">Ideas Grow Through Collaboration.</h2>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <p data-en="For academic collaboration, research, speaking and professional opportunities."
+          data-ar="للتعاون الأكاديمي والبحثي والمشاركات العلمية والفرص المهنية.">
+          For academic collaboration, research, speaking and professional opportunities.
+        </p>
+      </div>
+      <a class="contact-email" href="mailto:emohammedani@gmail.com">emohammedani@gmail.com</a>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="container footer-row">
+    <span>Eatezaz A. Mohammedani</span>
+    <span>© 2026 · AI-Driven Architecture & Urban Intelligence</span>
+  </div>
+</footer>
+
+<script>
+let currentLang = "en";
+
+function toggleLanguage() {
+  currentLang = currentLang === "en" ? "ar" : "en";
+
+  document.documentElement.lang = currentLang;
+  document.body.dir = currentLang === "ar" ? "rtl" : "ltr";
+
+  document.querySelectorAll("[data-en]").forEach(element => {
+    element.innerHTML = element.getAttribute("data-" + currentLang);
+  });
+
+  document.querySelector(".lang").textContent =
+    currentLang === "en" ? "العربية" : "English";
+}
+</script>
+</body>
+</html>
